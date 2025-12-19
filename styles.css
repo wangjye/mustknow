@@ -1,0 +1,690 @@
+/* ============= MustKnow 提醒插件样式 ============= */
+
+/* ----------- 阻断式模态框 ----------- */
+.mustknow-blocking-overlay {
+	background-color: rgba(0, 0, 0, 0.85) !important;
+	backdrop-filter: blur(5px);
+	z-index: 9999 !important;
+}
+
+.mustknow-blocking-modal {
+	width: 550px;
+	max-width: 90vw;
+	max-height: 80vh;
+	overflow-y: auto;
+	border: 2px solid var(--interactive-accent);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.mustknow-blocking-title {
+	color: var(--text-error);
+	text-align: center;
+	margin-bottom: 8px;
+	font-size: 1.5em;
+}
+
+.mustknow-blocking-subtitle {
+	text-align: center;
+	color: var(--text-muted);
+	margin-bottom: 20px;
+}
+
+.mustknow-blocking-list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.mustknow-blocking-item {
+	background: var(--background-secondary);
+	border-radius: 8px;
+	padding: 16px;
+	border-left: 4px solid var(--interactive-accent);
+	transition: all 0.2s ease;
+}
+
+.mustknow-blocking-item.mustknow-acknowledged {
+	opacity: 0.5;
+	border-left-color: var(--text-success);
+}
+
+.mustknow-blocking-item-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+	flex-wrap: wrap;
+}
+
+.mustknow-blocking-item-header h3 {
+	margin: 0;
+	flex: 1;
+	font-size: 1.1em;
+}
+
+.mustknow-blocking-time {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+.mustknow-overdue-badge {
+	background: var(--text-error);
+	color: white;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-size: 0.8em;
+	font-weight: bold;
+}
+
+.mustknow-blocking-description {
+	color: var(--text-muted);
+	margin: 8px 0;
+	line-height: 1.5;
+}
+
+.mustknow-acknowledge-btn {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	padding: 8px 20px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-weight: bold;
+	transition: all 0.2s ease;
+	width: 100%;
+	margin-top: 8px;
+}
+
+.mustknow-acknowledge-btn:hover:not(:disabled) {
+	background: var(--interactive-accent-hover);
+	transform: translateY(-1px);
+}
+
+.mustknow-acknowledge-btn:disabled {
+	background: var(--text-success);
+	cursor: default;
+}
+
+.mustknow-all-btn-container {
+	text-align: center;
+	padding-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.mustknow-acknowledge-all-btn {
+	background: var(--text-error);
+	color: white;
+	border: none;
+	padding: 12px 32px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 1.1em;
+	transition: all 0.2s ease;
+}
+
+.mustknow-acknowledge-all-btn:hover {
+	opacity: 0.9;
+	transform: translateY(-1px);
+}
+
+/* ----------- 编辑模态框 ----------- */
+.modal:has(.mustknow-edit-modal) {
+	width: 650px !important;
+	max-width: 95vw !important;
+}
+
+.modal:has(.mustknow-edit-modal) .modal-content {
+	padding: 24px !important;
+	padding-bottom: 30px !important;
+}
+
+.mustknow-edit-modal {
+	width: 100%;
+}
+
+.mustknow-edit-modal h2 {
+	margin-bottom: 20px;
+	font-size: 1.4em;
+}
+
+/* 表单组样式 - 标签在上，输入框满宽 */
+.mustknow-form-group {
+	margin-bottom: 16px;
+}
+
+.mustknow-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-normal);
+	margin-bottom: 8px;
+}
+
+.mustknow-section-title {
+	margin: 24px 0 16px 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	font-size: 1.1em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+/* 模式选择器 */
+.mustknow-mode-selector {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.mustknow-mode-btn {
+	flex: 1;
+	padding: 16px 20px;
+	border: 2px solid var(--background-modifier-border);
+	border-radius: 10px;
+	background: var(--background-primary);
+	color: var(--text-muted);
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: 600;
+	transition: all 0.2s ease;
+	text-align: center;
+}
+
+.mustknow-mode-btn:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+	transform: translateY(-2px);
+}
+
+.mustknow-mode-btn.active {
+	border-color: var(--interactive-accent);
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+/* 模式内容区 */
+.mustknow-mode-content {
+	padding: 16px;
+	background: var(--background-secondary);
+	border-radius: 10px;
+	margin-bottom: 16px;
+}
+
+/* 额外选项容器（周几、几号等） */
+.mustknow-extra-options {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px dashed var(--background-modifier-border);
+}
+
+.mustknow-extra-options .mustknow-form-group {
+	margin-bottom: 12px;
+}
+
+.mustknow-number-input {
+	width: 100% !important;
+}
+
+.mustknow-input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 15px;
+	box-sizing: border-box;
+}
+
+.mustknow-input:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(var(--interactive-accent-rgb), 0.2);
+}
+
+.mustknow-textarea {
+	width: 100%;
+	min-height: 100px;
+	padding: 12px 14px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 15px;
+	resize: vertical;
+	font-family: inherit;
+	box-sizing: border-box;
+}
+
+.mustknow-textarea:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+.mustknow-select {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 15px;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.mustknow-select:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+/* 编辑模态框内的输入控件统一满宽 */
+.mustknow-edit-modal input[type="text"],
+.mustknow-edit-modal input[type="number"],
+.mustknow-edit-modal input[type="date"],
+.mustknow-edit-modal input[type="time"],
+.mustknow-edit-modal textarea {
+	width: 100% !important;
+	padding: 12px 14px !important;
+	font-size: 15px !important;
+	border-radius: 8px !important;
+	border: 1px solid var(--background-modifier-border) !important;
+	background: var(--background-primary) !important;
+	color: var(--text-normal) !important;
+	box-sizing: border-box !important;
+}
+
+/* 自定义下拉选择器样式 */
+.custom-select-container {
+	position: relative;
+	width: 100%;
+}
+
+.custom-select-button {
+	width: 100%;
+	padding: 12px 14px;
+	padding-right: 36px;
+	font-size: 15px;
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	box-sizing: border-box;
+	cursor: pointer;
+	text-align: left;
+	position: relative;
+}
+
+.custom-select-button::after {
+	content: "";
+	position: absolute;
+	right: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 0;
+	height: 0;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 5px solid var(--text-muted);
+	transition: transform 0.2s ease;
+}
+
+.custom-select-button.open::after {
+	transform: translateY(-50%) rotate(180deg);
+}
+
+.custom-select-button:hover {
+	border-color: var(--interactive-accent);
+}
+
+.custom-select-dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	margin-top: 4px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.custom-select-item {
+	padding: 10px 14px;
+	cursor: pointer;
+	color: var(--text-normal);
+	font-size: 14px;
+	transition: background 0.15s ease;
+}
+
+.custom-select-item:hover {
+	background: var(--background-secondary);
+}
+
+.custom-select-item.selected {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.custom-select-item:first-child {
+	border-radius: 7px 7px 0 0;
+}
+
+.custom-select-item:last-child {
+	border-radius: 0 0 7px 7px;
+}
+
+.mustknow-edit-modal input:focus,
+.mustknow-edit-modal select:focus,
+.mustknow-edit-modal textarea:focus {
+	border-color: var(--interactive-accent) !important;
+	outline: none !important;
+}
+
+.mustknow-button-container {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.mustknow-cancel-btn {
+	padding: 14px 28px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--text-normal);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-size: 15px;
+	font-weight: 500;
+	min-height: 48px;
+}
+
+.mustknow-cancel-btn:hover {
+	background: var(--background-secondary);
+	border-color: var(--text-muted);
+}
+
+.mustknow-save-btn {
+	padding: 14px 32px;
+	border: none;
+	border-radius: 8px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	cursor: pointer;
+	font-weight: bold;
+	transition: all 0.2s ease;
+	font-size: 15px;
+	min-height: 48px;
+}
+
+.mustknow-save-btn:hover {
+	background: var(--interactive-accent-hover);
+	transform: translateY(-1px);
+}
+
+/* ----------- 提醒列表视图 ----------- */
+.mustknow-view-container {
+	padding: 12px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: var(--background-primary);
+}
+
+.mustknow-view-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.mustknow-view-header h4 {
+	margin: 0;
+	font-size: 1.1em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.mustknow-add-btn {
+	padding: 6px 12px;
+	border: none;
+	border-radius: 6px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	cursor: pointer;
+	font-weight: 500;
+	font-size: 0.85em;
+	transition: all 0.2s ease;
+}
+
+.mustknow-add-btn:hover {
+	background: var(--interactive-accent-hover);
+	transform: translateY(-1px);
+}
+
+/* ----------- 筛选标签 ----------- */
+.mustknow-tabs {
+	display: flex;
+	gap: 2px;
+	margin-bottom: 12px;
+	padding: 3px;
+	background: var(--background-secondary);
+	border-radius: 6px;
+}
+
+.mustknow-tab {
+	padding: 5px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.8em;
+	color: var(--text-muted);
+	transition: all 0.15s ease;
+	flex: 1;
+	text-align: center;
+	font-weight: 500;
+}
+
+.mustknow-tab:hover {
+	color: var(--text-normal);
+	background: var(--background-primary-alt);
+}
+
+.mustknow-tab.active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-weight: 600;
+}
+
+/* ----------- 列表容器 ----------- */
+.mustknow-list-container {
+	flex: 1;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.mustknow-list-container::-webkit-scrollbar {
+	width: 6px;
+}
+
+.mustknow-list-container::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+.mustknow-empty-message {
+	text-align: center;
+	color: var(--text-muted);
+	padding: 32px 16px;
+	font-style: italic;
+	font-size: 0.9em;
+}
+
+/* ----------- 列表项 ----------- */
+.mustknow-list-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	margin-bottom: 6px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	border: 1px solid transparent;
+}
+
+.mustknow-list-item:hover {
+	background: var(--background-secondary-alt);
+	border-color: var(--background-modifier-border);
+	transform: translateX(2px);
+}
+
+.mustknow-list-item.mustknow-acknowledged {
+	opacity: 0.5;
+}
+
+.mustknow-list-item.mustknow-acknowledged:hover {
+	opacity: 0.7;
+}
+
+/* 状态指示器 */
+.mustknow-status {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.mustknow-status.pending {
+	background: var(--interactive-accent);
+	box-shadow: 0 0 4px var(--interactive-accent);
+}
+
+.mustknow-status.overdue {
+	background: var(--text-error);
+	box-shadow: 0 0 6px var(--text-error);
+	animation: pulse 1.5s infinite;
+}
+
+.mustknow-status.done {
+	background: var(--text-success);
+	opacity: 0.7;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.5;
+		transform: scale(1.2);
+	}
+}
+
+/* 内容区域 */
+.mustknow-item-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.mustknow-item-title {
+	font-weight: 500;
+	font-size: 0.9em;
+	margin-bottom: 3px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--text-normal);
+}
+
+.mustknow-item-meta {
+	display: flex;
+	gap: 8px;
+	font-size: 0.75em;
+	color: var(--text-muted);
+	align-items: center;
+}
+
+.mustknow-repeat-badge {
+	color: var(--interactive-accent);
+	font-weight: 500;
+}
+
+/* 操作按钮 */
+.mustknow-item-actions {
+	display: flex;
+	gap: 3px;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.mustknow-list-item:hover .mustknow-item-actions {
+	opacity: 1;
+}
+
+.mustknow-action-btn {
+	width: 24px;
+	height: 24px;
+	border: none;
+	border-radius: 4px;
+	background: var(--background-primary);
+	color: var(--text-muted);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.8em;
+	transition: all 0.15s ease;
+}
+
+.mustknow-action-btn:hover {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	transform: scale(1.1);
+}
+
+.mustknow-action-btn.delete:hover {
+	background: var(--text-error);
+	color: white;
+}
+
+/* ----------- 设置页统计 ----------- */
+.mustknow-stats {
+	background: var(--background-secondary);
+	padding: 16px;
+	border-radius: 8px;
+	margin-top: 12px;
+}
+
+.mustknow-stats p {
+	margin: 4px 0;
+	color: var(--text-muted);
+}
+
+/* ----------- 响应式调整 ----------- */
+@media (max-width: 500px) {
+	.mustknow-blocking-modal {
+		width: 95vw;
+	}
+
+	.mustknow-blocking-item-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.mustknow-tabs {
+		flex-direction: column;
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"id": "mustknow-reminder",
+	"name": "MustKnow",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "强制提醒插件 - 到达指定时间点弹窗提醒，必须确认后才能继续使用 Obsidian",
+	"author": "Your Name",
+	"authorUrl": "",
+	"isDesktopOnly": true
+}
